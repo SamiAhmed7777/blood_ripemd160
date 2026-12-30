@@ -1,0 +1,4 @@
+Package {
+    name: "blood_ripemd160"
+    version: "0.1.0"
+}

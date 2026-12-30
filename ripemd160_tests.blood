@@ -1,0 +1,42 @@
+/// Conformance tests: RFC 2286 test vectors, cross-computed here with
+/// OpenSSL's RIPEMD-160 through Python's hashlib, plus the Bitcoin genesis
+/// public key whose `hash160` is the known genesis address payload.
+///
+/// Run: `blood test`
+namespace ripemd160
+
+test "rfc 2286 test vectors" {
+    assert std.enc.hex_str(digest(std.bytes.of_str(""))) == "9c1185a5c5e9fc54612808977ee8f548b2258d31"
+    assert std.enc.hex_str(digest(std.bytes.of_str("a"))) == "0bdc9d2d256b3ee9daae347be6f4dc835a467ffe"
+    assert std.enc.hex_str(digest(std.bytes.of_str("abc"))) == "8eb208f7e05d987a9b044a8e98c6b087f15a0bfc"
+    assert std.enc.hex_str(digest(std.bytes.of_str("message digest"))) == "5d0689ef49d2fae572b881b123a85ffa21595f36"
+    assert std.enc.hex_str(digest(std.bytes.of_str("abcdefghijklmnopqrstuvwxyz"))) == "f71c27109c692c1b56bbdceb5b9d2865b3708dbc"
+    assert std.enc.hex_str(digest(std.bytes.of_str("abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq"))) == "12a053384a9c0c88e405a06c27dcf49ada62eb2b"
+    assert std.enc.hex_str(digest(std.bytes.of_str("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"))) == "b0e20b6e3116640286ed3a87a5713079b21f5189"
+    assert std.enc.hex_str(digest(std.bytes.of_str("12345678901234567890123456789012345678901234567890123456789012345678901234567890"))) == "9b752e45573d4b39f4dbd3323cab82bf63326bfb"
+}
+
+test "one million repetitions of 'a'" {
+    let big = ""
+    for i in 0..1000000u64 {
+        big.push("a")
+    }
+    assert std.enc.hex_str(digest(std.bytes.of_str(big))) == "52783243c1697bdbe16d37f97f68f08325dc1528"
+}
+
+test "digest is 20 bytes and hash160 matches the genesis public key" {
+    let d = digest(std.bytes.of_str("abc"))
+    assert d.len() == 20u64
+    // The Bitcoin genesis coinbase public key: hash160 is the payload of 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa.
+    let pubkey = std.enc.hex_decode_vec("04678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf11d5f")?
+    assert std.enc.hex_str(hash160(pubkey)) == "62e907b15cbf27d5425399ebf6f0fb50ebb88f18"
+}
+
+test "a single changed input byte changes the whole digest" {
+    assert std.enc.hex_str(digest(std.bytes.of_str("abc"))) != std.enc.hex_str(digest(std.bytes.of_str("abd")))
+}
+
+test "input longer than one 64-byte block is absorbed" {
+    // 100 bytes: spans two blocks, so the padding and the second block both matter.
+    assert std.enc.hex_str(digest(std.bytes.of_str("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"))) == "2e0e55867b581940e76ecd0a46f3a69dc97b19dc"
+}
