@@ -3,7 +3,7 @@
 /// public key whose `hash160` is the known genesis address payload.
 ///
 /// Run: `blood test`
-namespace ripemd160
+namespace blood_ripemd160
 
 test "rfc 2286 test vectors" {
     assert std.enc.hex_str(digest(std.bytes.of_str(""))) == "9c1185a5c5e9fc54612808977ee8f548b2258d31"

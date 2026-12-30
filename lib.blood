@@ -5,9 +5,9 @@
 /// package fills that gap with no `needs` and no `ffi`.
 ///
 /// The round tables below are transcribed mechanically from Bitcoin Core's
-/// `src/crypto/ripemd160.cpp`, and `ripemd160_tests.blood` pins the output to
+/// `src/crypto/blood_ripemd160.cpp`, and `ripemd160_tests.blood` pins the output to
 /// the RFC 2286 test vectors. Not an audited cryptographic component.
-namespace ripemd160
+namespace blood_ripemd160
 
 /// Length in bytes of a RIPEMD-160 digest.
 pub const DIGEST_LEN: u64 = 20

@@ -17,16 +17,16 @@ blood pkg add github:SamiAhmed7777/blood_ripemd160@v0.1.0
 ## API
 
 ```blood
-ripemd160.digest(data: [u8]) -> [u8; 20]
-ripemd160.hash160(data: [u8]) -> [u8; 20]   // RIPEMD-160(SHA-256(data))
-ripemd160.rol(x: u32, n: u32) -> u32
+blood_ripemd160.digest(data: [u8]) -> [u8; 20]
+blood_ripemd160.hash160(data: [u8]) -> [u8; 20]   // RIPEMD-160(SHA-256(data))
+blood_ripemd160.rol(x: u32, n: u32) -> u32
 
 pub const DIGEST_LEN: u64   // 20
 ```
 
 `digest` is one-shot over a slice. The compression function is table-driven: the four 80-entry
 round tables and the round constants are transcribed mechanically from Bitcoin Core's
-`src/crypto/ripemd160.cpp`.
+`src/crypto/blood_ripemd160.cpp`.
 
 ## Tests
 
