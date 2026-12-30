@@ -11,7 +11,7 @@ leaves the P2PKH address path with no way to compute its hash. This package fill
 ## Install
 
 ```sh
-blood pkg add github:SamiAhmed7777/blood-ripemd160@v0.1.0
+blood pkg add github:SamiAhmed7777/blood_ripemd160@v0.1.0
 ```
 
 ## API
@@ -54,8 +54,8 @@ blood lint    # 0 findings
 
 ## Related
 
-- [blood-base58](https://github.com/SamiAhmed7777/blood-base58) — `encode_check(hash160(pubkey))`
+- [blood-base58](https://github.com/SamiAhmed7777/blood_base58) — `encode_check(hash160(pubkey))`
   is a legacy address
-- [blood-spv](https://github.com/SamiAhmed7777/blood-spv) — header and merkle proof verification
+- [blood-spv](https://github.com/SamiAhmed7777/blood_spv) — header and merkle proof verification
 
 MIT licensed.
